@@ -1,0 +1,18 @@
+# Dependências do back-end (Python 3.11 a 3.14)
+
+# API
+Flask==3.1.3
+flask-openapi3==4.3.2
+flask-openapi3-swagger==5.31.0
+flask-cors==6.0.5
+SQLAlchemy==2.1.9
+pydantic==2.14.4
+
+# Modelo de machine learning: mesmas versões usadas para gerar o arquivo .pkl
+scikit-learn==1.7.2
+pandas==2.3.3
+numpy==2.4.6
+joblib==1.6.0
+
+# Testes
+pytest==9.2.0

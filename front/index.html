@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Triagem de doença cardíaca</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="ecg.js" defer></script>
+  <script src="scripts.js" defer></script>
+</head>
+
+<body>
+  <header class="cabecalho">
+    <h1>Triagem de doença cardíaca</h1>
+    <p>
+      Informe os dados clínicos do paciente. Um modelo de machine learning, treinado com registros
+      de 734 pacientes, indica se há indício de doença cardíaca.
+    </p>
+  </header>
+
+  <main class="pagina">
+    <div class="avaliacao">
+      <form id="formulario-avaliacao" class="ficha">
+        <fieldset class="grupo">
+          <legend>Paciente</legend>
+          <div class="grade">
+            <div class="campo">
+              <label for="idade">Idade</label>
+              <div class="entrada-com-unidade">
+                <input type="number" id="idade" name="idade" min="18" max="100" step="1" inputmode="numeric" required>
+                <span>anos</span>
+              </div>
+            </div>
+            <div class="campo">
+              <span class="rotulo" id="rotulo-sexo">Sexo</span>
+              <div class="opcoes" role="radiogroup" aria-labelledby="rotulo-sexo">
+                <input type="radio" id="sexo-m" name="sexo" value="M" required>
+                <label for="sexo-m">Masculino</label>
+                <input type="radio" id="sexo-f" name="sexo" value="F">
+                <label for="sexo-f">Feminino</label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="grupo">
+          <legend>Sintoma</legend>
+          <div class="grade">
+            <div class="campo campo--largo">
+              <label for="tipo_dor_toracica">Tipo de dor torácica</label>
+              <select id="tipo_dor_toracica" name="tipo_dor_toracica" required>
+                <option value="">Selecione</option>
+                <option value="ASY">Assintomático (sem dor torácica)</option>
+                <option value="TA">Angina típica</option>
+                <option value="ATA">Angina atípica</option>
+                <option value="NAP">Dor não anginosa</option>
+              </select>
+              <p class="ajuda">Angina é a dor no peito causada por falta de oxigenação do músculo cardíaco.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="grupo">
+          <legend>Em repouso</legend>
+          <div class="grade">
+            <div class="campo">
+              <label for="pressao_repouso">Pressão arterial</label>
+              <div class="entrada-com-unidade">
+                <input type="number" id="pressao_repouso" name="pressao_repouso" min="60" max="260" step="1"
+                  inputmode="numeric" required>
+                <span>mm Hg</span>
+              </div>
+            </div>
+            <div class="campo">
+              <label for="colesterol">Colesterol sérico</label>
+              <div class="entrada-com-unidade">
+                <input type="number" id="colesterol" name="colesterol" min="50" max="700" step="1" inputmode="numeric"
+                  required>
+                <span>mg/dL</span>
+              </div>
+            </div>
+            <div class="campo">
+              <span class="rotulo" id="rotulo-glicemia">Glicemia de jejum acima de 120 mg/dL</span>
+              <div class="opcoes" role="radiogroup" aria-labelledby="rotulo-glicemia">
+                <input type="radio" id="glicemia-nao" name="glicemia_jejum_alta" value="nao" required>
+                <label for="glicemia-nao">Não</label>
+                <input type="radio" id="glicemia-sim" name="glicemia_jejum_alta" value="sim">
+                <label for="glicemia-sim">Sim</label>
+              </div>
+            </div>
+            <div class="campo">
+              <label for="ecg_repouso">Eletrocardiograma</label>
+              <select id="ecg_repouso" name="ecg_repouso" required>
+                <option value="">Selecione</option>
+                <option value="Normal">Normal</option>
+                <option value="ST">Alteração da onda ST-T</option>
+                <option value="LVH">Hipertrofia ventricular esquerda</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="grupo">
+          <legend>No teste de esforço</legend>
+          <div class="grade">
+            <div class="campo">
+              <label for="freq_cardiaca_max">Frequência cardíaca máxima</label>
+              <div class="entrada-com-unidade">
+                <input type="number" id="freq_cardiaca_max" name="freq_cardiaca_max" min="40" max="230" step="1"
+                  inputmode="numeric" required>
+                <span>bpm</span>
+              </div>
+            </div>
+            <div class="campo">
+              <span class="rotulo" id="rotulo-angina">Angina induzida pelo exercício</span>
+              <div class="opcoes" role="radiogroup" aria-labelledby="rotulo-angina">
+                <input type="radio" id="angina-nao" name="angina_exercicio" value="nao" required>
+                <label for="angina-nao">Não</label>
+                <input type="radio" id="angina-sim" name="angina_exercicio" value="sim">
+                <label for="angina-sim">Sim</label>
+              </div>
+            </div>
+            <div class="campo">
+              <label for="depressao_st">Oldpeak</label>
+              <input type="number" id="depressao_st" name="depressao_st" min="-5" max="10" step="0.1"
+                inputmode="decimal" required>
+              <p class="ajuda">Depressão do segmento ST no esforço em relação ao repouso.</p>
+            </div>
+            <div class="campo">
+              <span class="rotulo" id="rotulo-inclinacao">Inclinação do segmento ST</span>
+              <div class="opcoes" role="radiogroup" aria-labelledby="rotulo-inclinacao">
+                <input type="radio" id="inclinacao-up" name="inclinacao_st" value="Up" required>
+                <label for="inclinacao-up">Ascendente</label>
+                <input type="radio" id="inclinacao-flat" name="inclinacao_st" value="Flat">
+                <label for="inclinacao-flat">Plana</label>
+                <input type="radio" id="inclinacao-down" name="inclinacao_st" value="Down">
+                <label for="inclinacao-down">Descendente</label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="acoes">
+          <button type="submit" class="botao botao--principal" id="botao-avaliar">Avaliar paciente</button>
+          <button type="reset" class="botao">Limpar ficha</button>
+          <p class="exemplos">
+            Preencher com um exemplo:
+            <button type="button" class="botao-texto" data-exemplo="maiorRisco">perfil de maior risco</button>
+            ou
+            <button type="button" class="botao-texto" data-exemplo="menorRisco">perfil de menor risco</button>
+          </p>
+        </div>
+      </form>
+
+      <aside class="painel">
+        <section class="resultado" aria-live="polite" aria-labelledby="titulo-resultado">
+          <h2 id="titulo-resultado">Resultado da avaliação</h2>
+          <div id="resultado-conteudo">
+            <p class="vazio">O resultado aparece aqui depois que você avaliar um paciente.</p>
+          </div>
+        </section>
+
+        <figure class="ecg">
+          <svg id="ecg-desenho" viewBox="0 0 360 160" role="img" aria-labelledby="ecg-legenda">
+            <defs>
+              <pattern id="ecg-quadro-menor" width="4" height="4" patternUnits="userSpaceOnUse">
+                <path d="M4 0H0V4" class="ecg-grade-menor" />
+              </pattern>
+              <pattern id="ecg-quadro-maior" width="20" height="20" patternUnits="userSpaceOnUse">
+                <rect width="20" height="20" fill="url(#ecg-quadro-menor)" />
+                <path d="M20 0H0V20" class="ecg-grade-maior" />
+              </pattern>
+            </defs>
+            <rect width="360" height="160" fill="url(#ecg-quadro-maior)" />
+            <line x1="0" y1="100" x2="360" y2="100" class="ecg-linha-de-base" />
+            <path id="ecg-antes-do-st" class="ecg-tracado" />
+            <path id="ecg-depois-do-st" class="ecg-tracado" />
+            <path id="ecg-segmento-st" class="ecg-tracado ecg-tracado--st" />
+          </svg>
+          <figcaption>
+            <strong id="ecg-legenda">Informe o Oldpeak e a inclinação para ver o segmento ST.</strong>
+            <span>Ilustração esquemática de um batimento, sem valor diagnóstico.</span>
+          </figcaption>
+        </figure>
+      </aside>
+    </div>
+
+    <section class="historico" aria-labelledby="titulo-historico">
+      <div class="historico-cabecalho">
+        <h2 id="titulo-historico">Histórico de avaliações</h2>
+        <p id="historico-aviso" role="status"></p>
+      </div>
+      <div class="tabela-rolavel">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Nº</th>
+              <th scope="col">Data</th>
+              <th scope="col">Resultado</th>
+              <th scope="col">Paciente</th>
+              <th scope="col">Sintoma</th>
+              <th scope="col">Em repouso</th>
+              <th scope="col">No teste de esforço</th>
+              <th scope="col"><span class="oculto">Ações</span></th>
+            </tr>
+          </thead>
+          <tbody id="historico-linhas"></tbody>
+        </table>
+      </div>
+      <p class="vazio" id="historico-vazio" hidden>
+        Nenhuma avaliação registrada. Avalie um paciente para iniciar o histórico.
+      </p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>
+      Ferramenta acadêmica de apoio à triagem: não substitui exames nem a avaliação de um profissional de saúde.
+      O modelo acerta menos em mulheres, que são minoria nos dados de treino.
+    </p>
+    <p>
+      MVP da sprint Qualidade de Software, Segurança e Sistemas Inteligentes (PUC-Rio). Dados de treino:
+      Heart Failure Prediction Dataset (fedesoriano, Kaggle). Nenhum dado de identificação do paciente é coletado.
+    </p>
+  </footer>
+</body>
+
+</html>

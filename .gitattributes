@@ -1,0 +1,4 @@
+# Arquivos binários não devem ter quebras de linha convertidas pelo Git
+# (o hash SHA-256 do modelo é conferido antes da carga)
+*.pkl binary
+*.woff2 binary
