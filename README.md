@@ -10,7 +10,7 @@ O projeto treina um modelo de machine learning clássico que indica, a partir de
 
 ## Vídeo de apresentação
 
-[Assista ao vídeo de apresentação (até 3 minutos)](COLE_AQUI_O_LINK_DO_VIDEO)
+[Assista ao vídeo de apresentação (até 3 minutos)](https://youtu.be/90_uODziAmo)
 
 ## 1. Visão geral
 
